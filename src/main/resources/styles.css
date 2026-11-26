@@ -1,0 +1,15 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+.button {
+    -fx-padding: 5 12 5 12;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e8ecf3;
+}
+
+.chart-title {
+    -fx-font-weight: bold;
+}
