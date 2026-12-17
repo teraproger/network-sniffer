@@ -47,4 +47,18 @@ public final class TestPackets {
     public static Packet tcp(int srcPort, int dstPort) {
         return ipv4(6, srcPort, dstPort, 20);
     }
+
+    public static Packet icmp() {
+        return ipv4(1, 0, 0, 8);
+    }
+
+    /** Пакет с произвольным номером IP-протокола (например, 47 — GRE). */
+    public static Packet other(int proto) {
+        return ipv4(proto, 0, 0, 8);
+    }
+
+    /** Пакет без IPv4-заголовка. */
+    public static Packet junk() {
+        return org.pcap4j.packet.UnknownPacket.newPacket(new byte[] {1, 2, 3}, 0, 3);
+    }
 }
