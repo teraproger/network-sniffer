@@ -1,0 +1,25 @@
+services:
+  # Приложение: окно открывается в браузере на http://localhost:6080/vnc.html?autoconnect=true
+  app:
+    build:
+      context: .
+      target: runtime
+    image: network-sniffer:latest
+    ports:
+      - "6080:6080"   # noVNC
+      - "5900:5900"   # VNC (по желанию)
+    cap_add:
+      - NET_RAW       # захват пакетов
+      - NET_ADMIN
+    # command: [...]  # аргументы командной строки приложения (сейчас не используются)
+
+  # Тесты JUnit 5 внутри контейнера: docker compose run --rm tests
+  tests:
+    build:
+      context: .
+      target: test
+    image: network-sniffer-tests:latest
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    profiles: ["tests"]
