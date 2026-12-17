@@ -1,0 +1,13 @@
+# Временные файлы сборки и служебные каталоги не попадают в контекст
+target/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+docs/
+*.docx
+*.pdf
+README.md
+Dockerfile
+docker-compose.yml
