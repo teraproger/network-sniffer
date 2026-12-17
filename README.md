@@ -57,6 +57,13 @@ mvn clean package
 
 Только тесты: `mvn test`.
 
+## Тестирование
+
+Модульные тесты (JUnit 5) лежат в `src/test/java`, интеграционные сценарии — в пакете
+`ru.mirea.sniffer.integration`; описание сценариев — в разделе 9 документа с требованиями.
+Тесты захвата обращаются к настоящей libpcap/Npcap и пропускаются, если библиотеки нет
+(на Windows нужен Npcap). Отчёты: `target/surefire-reports`.
+
 ## Запуск
 
 ```bash
@@ -111,3 +118,20 @@ protocol,TCP,1210,1650000,2026-11-25 16:30:00
 
 Только IPv4, только macOS, статистика хранится в памяти в пределах сеанса,
 DNS и HTTP определяются по портам. Подробности — в разделе 6 документа с требованиями.
+
+## Docker
+
+Сборка, тесты и запуск в чистом окружении Linux (многостадийный `Dockerfile`: `build` → `test` → `runtime`).
+Все тесты JUnit 5 выполняются при сборке образа; в итоговом образе только JRE и `network-sniffer.jar`.
+
+```bash
+docker build --target runtime -t network-sniffer .          # сборка + тесты
+docker run --rm --cap-add NET_RAW --cap-add NET_ADMIN -p 6080:6080 network-sniffer
+docker compose run --rm tests                               # только тесты в контейнере
+docker compose up app                                       # запуск через compose
+```
+
+Приложение — JavaFX GUI, в контейнере оно работает на виртуальном экране (Xvfb); окно откройте в браузере:
+<http://localhost:6080/vnc.html?autoconnect=true>. Для захвата пакетов нужны права `NET_RAW`/`NET_ADMIN`,
+доступны интерфейсы контейнера (`eth0`, `lo`). Аргументы после имени образа передаются в приложение
+(сейчас оно аргументов не использует).
